@@ -7,21 +7,19 @@ document.addEventListener('DOMContentLoaded', function() {
     const letterToGodSection = document.getElementById('letter-to-god');
     
     enterBtn.addEventListener('click', function() {
+        // First scroll to top IMMEDIATELY
+        window.scrollTo(0, 0);
+        
+        // Then hide/show sections
         landingSection.classList.add('hidden');
         letterToGodSection.classList.remove('hidden');
         
         // Start background music
         const bgMusic = document.getElementById('bgMusic');
         if (bgMusic) {
-            bgMusic.volume = 0.3; // 30% volume - subtle background
+            bgMusic.volume = 0.3;
             bgMusic.play().catch(e => console.log('Audio autoplay prevented'));
         }
-        
-        // Smooth scroll to top
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
         
         // Trigger fade-in animations
         setTimeout(() => {
@@ -112,13 +110,6 @@ document.addEventListener('DOMContentLoaded', function() {
             lastScrollY = scrollY;
         }, { passive: true });
     }
-    
-    // Prevent scroll on landing page until button is clicked
-    let scrollEnabled = false;
-    
-    enterBtn.addEventListener('click', function() {
-        scrollEnabled = true;
-    });
     
     // Add smooth reveal for bat icon
     const batIcon = document.querySelector('.bat-icon');
